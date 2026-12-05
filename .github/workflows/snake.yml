@@ -32,19 +32,35 @@ jobs:
             git show "origin/output:$f" > "dist/$f" 2>/dev/null || rm -f "dist/$f"
           done
 
+      # Polar Express at the North Pole throughout December; Jalisco & Sayula the rest of the year.
+      - name: Pick seasonal scene
+        id: seasonal
+        run: |
+          if [ "$(date -u +%m)" = "12" ]; then
+            echo "train=polar-express" >> "$GITHUB_OUTPUT"
+            echo "skyline=north-pole" >> "$GITHUB_OUTPUT"
+            echo "weather=off" >> "$GITHUB_OUTPUT"
+            echo "theme=auto" >> "$GITHUB_OUTPUT"
+          else
+            echo "train=jalisco" >> "$GITHUB_OUTPUT"
+            echo "skyline=jalisco-sayula" >> "$GITHUB_OUTPUT"
+            echo "weather=live" >> "$GITHUB_OUTPUT"
+            echo "theme=local" >> "$GITHUB_OUTPUT"
+          fi
+
       # The pixel-art scene and the ridership cards (github.com/Cracksmity/git-trains):
       # one train per top language, plus the stats and top-languages cards. The cards used
       # to come from github-readme-stats.vercel.app, which is paused (503 DEPLOYMENT_PAUSED).
       # Also runs before snk, and never blocks the train/snake from publishing.
       - name: Generate pixel train scene and cards
-        uses: Cracksmity/git-trains@cfad40f85af66ad610a59cd1bc9cfccc17d44857 # main (night shadow & headlight #40)
+        uses: Cracksmity/git-trains@834c1c6407d2a55e50b34d2e4ff8a6da68f6905f # main (Polar Express & North Pole #45)
         continue-on-error: true
         with:
-          train: jalisco
-          skyline: jalisco-sayula
+          train: ${{ steps.seasonal.outputs.train }}
+          skyline: ${{ steps.seasonal.outputs.skyline }}
           mode: multi
-          weather: live
-          theme: local
+          weather: ${{ steps.seasonal.outputs.weather }}
+          theme: ${{ steps.seasonal.outputs.theme }}
           language: en
           calendar: "true"
           output-dir: dist
