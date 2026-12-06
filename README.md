@@ -44,7 +44,7 @@ I'm Victor, an engineer-essayist from Guadalajara studying Computer Science at *
 | ![L9](https://img.shields.io/badge/L9-7AB51D?style=flat-square) | [**git-trains**](https://github.com/Cracksmity/git-trains) | GitHub Action that draws a pixel-art train from your activity: wagons, stripe colour and speed follow your commits | 🟢 In service |
 | ![L2](https://img.shields.io/badge/L2-E5559B?style=flat-square) ⇄ ![L4](https://img.shields.io/badge/L4-23804A?style=flat-square) | [**MC-Barra-Salud**](https://github.com/Cracksmity/MC-Barra-Salud) | Floating health bars for Minecraft Bedrock | 🟢 In service |
 | ![R](https://img.shields.io/badge/R-8C8678?style=flat-square) | [**PoliCubo**](https://github.com/Cracksmity/PoliCubo) | 3D political spectrum explorer with AI chat | 🟢 In service |
-| ![L8](https://img.shields.io/badge/L8-12A5A5?style=flat-square) | **AmortizaCore** | *Coming soon* | 🚧 Under construction |
+| ![L8](https://img.shields.io/badge/L8-12A5A5?style=flat-square) | [**AmortizaCore**](https://creditest.cracksmity.dev/) | Loan simulation, DTI underwriting & credit lifecycle platform (CrediTest) with exact-decimal accounting. <br/><sub>Rust core (PyO3) · FastAPI · PostgreSQL · Docker</sub> | 🟢 In service |
 
 <details>
   <summary><b>🗺️ More stations on the network</b></summary>
